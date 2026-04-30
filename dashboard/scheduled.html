@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posts Agendados — Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-900 to-slate-800 min-h-screen">
+    <aside class="fixed left-0 top-0 h-full w-64 bg-slate-800/50 backdrop-blur-lg border-r border-white/10 p-6">
+        <div class="mb-8">
+            <h1 class="text-white text-xl font-bold">Dashboard</h1>
+            <p class="text-gray-400 text-sm">Rafael Veloso</p>
+        </div>
+        <nav class="space-y-2">
+            <a href="home.html" class="block px-4 py-3 rounded-lg text-gray-300 hover:bg-white/5">🏠 Home</a>
+            <a href="publisher.html" class="block px-4 py-3 rounded-lg text-gray-300 hover:bg-white/5">📝 Publisher</a>
+            <a href="jobs.html" class="block px-4 py-3 rounded-lg text-gray-300 hover:bg-white/5">💼 Jobs</a>
+            <a href="analytics.html" class="block px-4 py-3 rounded-lg text-gray-300 hover:bg-white/5">📊 Analytics</a>
+            <a href="scheduled.html" class="block px-4 py-3 rounded-lg bg-blue-600 text-white font-medium">📅 Agendados</a>
+        </nav>
+    </aside>
+
+    <main class="ml-64 p-8">
+        <h2 class="text-3xl font-bold text-white mb-8">📅 Posts Agendados</h2>
+        
+        <div id="scheduledList" class="space-y-4"></div>
+        
+        <div id="empty" class="bg-white/5 rounded-xl p-12 text-center">
+            <p class="text-6xl mb-4">📅</p>
+            <h3 class="text-white font-bold text-xl mb-2">Nenhum post agendado</h3>
+            <p class="text-gray-400 mb-6">Agende posts no Publisher</p>
+            <a href="publisher.html" class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg">
+                Criar Post
+            </a>
+        </div>
+    </main>
+
+    <script>
+        if (!localStorage.getItem('auth_token')) window.location.href = 'index.html';
+        
+        const scheduled = JSON.parse(localStorage.getItem('scheduled_posts') || '[]');
+        
+        if (scheduled.length === 0) {
+            document.getElementById('empty').style.display = 'block';
+        } else {
+            document.getElementById('empty').style.display = 'none';
+            const container = document.getElementById('scheduledList');
+            
+            scheduled.sort((a, b) => new Date(a.scheduledFor) - new Date(b.scheduledFor));
+            
+            scheduled.forEach((post, index) => {
+                const date = new Date(post.scheduledFor);
+                const card = document.createElement('div');
+                card.className = 'bg-white/5 border border-white/10 rounded-xl p-6';
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-3">
+                        <div class="flex-1">
+                            <p class="text-blue-400 font-medium mb-1">📅 ${date.toLocaleDateString('pt-BR')} às ${date.toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'})}</p>
+                            <p class="text-white">${post.content.substring(0, 150)}${post.content.length > 150 ? '...' : ''}</p>
+                        </div>
+                        <button onclick="deleteScheduled(${index})" class="text-red-400 hover:text-red-300 ml-4">🗑️</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+        
+        function deleteScheduled(index) {
+            const scheduled = JSON.parse(localStorage.getItem('scheduled_posts') || '[]');
+            scheduled.splice(index, 1);
+            localStorage.setItem('scheduled_posts', JSON.stringify(scheduled));
+            location.reload();
+        }
+    </script>
+</body>
+</html>

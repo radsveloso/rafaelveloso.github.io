@@ -1,0 +1,91 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --linkedin-blue: #0A66C2;
+    --text-primary: #1a1a1a;
+    --text-secondary: #666;
+    --text-tertiary: #999;
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --border-color: #e1e4e8;
+}
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background: var(--bg-primary);
+}
+
+.container { max-width: 900px; margin: 0 auto; padding: 3rem 2rem; }
+
+.top-nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+}
+
+.back-btn, .print-btn {
+    text-decoration: none; color: var(--text-primary);
+    font-weight: 500; font-size: 0.875rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    transition: all 0.3s;
+    background: none; cursor: pointer;
+}
+
+.lang-switcher { display: flex; gap: 0.5rem; }
+.lang-switcher a { padding: 0.5rem 1rem; text-decoration: none; color: var(--text-secondary); border-radius: 4px; font-weight: 500; font-size: 0.875rem; }
+.lang-switcher a.active { background: var(--linkedin-blue); color: white; }
+
+.cv-header { margin-top: 6rem; margin-bottom: 4rem; text-align: center; border-bottom: 2px solid var(--text-primary); padding-bottom: 2rem; }
+.cv-header h1 { font-size: 3.5rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 0.5rem; }
+.cv-header .title { font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+.cv-header .contact { font-size: 0.875rem; color: var(--text-secondary); display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+.cv-header .contact a { color: var(--text-secondary); text-decoration: none; }
+.cv-header .contact a:hover { color: var(--linkedin-blue); }
+
+section { margin-bottom: 4rem; }
+section h2 { font-size: 0.875rem; font-weight: 700; margin-bottom: 2rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-tertiary); }
+
+.summary p { font-size: 1.05rem; line-height: 1.8; margin-bottom: 2rem; }
+.highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.75rem; }
+.highlight-item { padding: 0.75rem; background: var(--bg-secondary); border-radius: 4px; font-size: 0.875rem; }
+
+.skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; }
+.skill-category h3 { font-size: 1rem; font-weight: 600; margin-bottom: 1rem; }
+.skill-category ul { list-style: none; }
+.skill-category li { padding: 0.5rem 0; color: var(--text-secondary); border-bottom: 1px solid var(--border-color); }
+
+.job { margin-bottom: 3rem; padding-bottom: 3rem; border-bottom: 1px solid var(--border-color); }
+.job-header { display: flex; justify-content: space-between; margin-bottom: 1rem; gap: 2rem; }
+.job-header h3 { font-size: 1.125rem; font-weight: 600; }
+.job-header .company { color: var(--linkedin-blue); font-weight: 500; }
+.job-header .period { color: var(--text-tertiary); font-size: 0.875rem; white-space: nowrap; }
+
+.achievements { list-style: none; margin-bottom: 1rem; }
+.achievements li { padding-left: 1.5rem; position: relative; margin-bottom: 0.75rem; color: var(--text-secondary); }
+.achievements li::before { content: '▸'; position: absolute; left: 0; color: var(--linkedin-blue); font-weight: 700; }
+
+.tech-stack { font-size: 0.875rem; color: var(--text-tertiary); background: var(--bg-secondary); padding: 0.75rem; border-radius: 4px; }
+
+.degree { margin-bottom: 2rem; }
+.degree h3 { font-size: 1.125rem; font-weight: 600; }
+.degree .institution { color: var(--linkedin-blue); font-weight: 500; }
+
+.cert-list { list-style: none; display: grid; gap: 0.75rem; }
+.cert-list li { padding: 0.75rem; background: var(--bg-secondary); border-left: 3px solid var(--linkedin-blue); border-radius: 4px; }
+
+.lang-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+.lang-item { display: flex; justify-content: space-between; padding: 1rem; background: var(--bg-secondary); border-radius: 4px; }
+
+@media print { .top-nav { display: none; } .cv-header { margin-top: 0; } body { font-size: 11pt; } }
+@media (max-width: 768px) { .cv-header h1 { font-size: 2.5rem; } .job-header { flex-direction: column; } }

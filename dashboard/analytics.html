@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics — Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-900 to-slate-800 min-h-screen">
+    <aside class="fixed left-0 top-0 h-full w-64 bg-slate-800/50 backdrop-blur-lg border-r border-white/10 p-6">
+        <div class="mb-8">
+            <h1 class="text-white text-xl font-bold">Dashboard</h1>
+            <p class="text-gray-400 text-sm">Rafael Veloso</p>
+        </div>
+        <nav class="space-y-2">
+            <a href="home.html" class="block px-4 py-3 rounded-lg text-gray-300 hover:bg-white/5">🏠 Home</a>
+            <a href="publisher.html" class="block px-4 py-3 rounded-lg text-gray-300 hover:bg-white/5">📝 Publisher</a>
+            <a href="jobs.html" class="block px-4 py-3 rounded-lg text-gray-300 hover:bg-white/5">💼 Jobs</a>
+            <a href="analytics.html" class="block px-4 py-3 rounded-lg bg-blue-600 text-white font-medium">📊 Analytics</a>
+            <a href="scheduled.html" class="block px-4 py-3 rounded-lg text-gray-300 hover:bg-white/5">📅 Agendados</a>
+        </nav>
+    </aside>
+
+    <main class="ml-64 p-8">
+        <h2 class="text-3xl font-bold text-white mb-8">📊 Analytics</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white/5 rounded-xl p-6 border border-white/10">
+                <p class="text-gray-400 text-sm mb-2">Total de Posts</p>
+                <p class="text-4xl font-bold text-white" id="totalPosts">0</p>
+                <p class="text-green-400 text-sm mt-2">↗ +3 este mês</p>
+            </div>
+            <div class="bg-white/5 rounded-xl p-6 border border-white/10">
+                <p class="text-gray-400 text-sm mb-2">Alcance Total</p>
+                <p class="text-4xl font-bold text-white" id="totalReach">2.4K</p>
+                <p class="text-green-400 text-sm mt-2">↗ +18%</p>
+            </div>
+            <div class="bg-white/5 rounded-xl p-6 border border-white/10">
+                <p class="text-gray-400 text-sm mb-2">Engajamento</p>
+                <p class="text-4xl font-bold text-white">8.2%</p>
+                <p class="text-yellow-400 text-sm mt-2">→ Estável</p>
+            </div>
+            <div class="bg-white/5 rounded-xl p-6 border border-white/10">
+                <p class="text-gray-400 text-sm mb-2">Cliques</p>
+                <p class="text-4xl font-bold text-white">187</p>
+                <p class="text-green-400 text-sm mt-2">↗ +12%</p>
+            </div>
+        </div>
+
+        <div class="bg-white/5 rounded-xl p-8 border border-white/10">
+            <h3 class="text-white font-bold text-lg mb-6">Posts Recentes</h3>
+            <div id="postsList" class="space-y-4"></div>
+        </div>
+    </main>
+
+    <script>
+        if (!localStorage.getItem('auth_token')) window.location.href = 'index.html';
+        
+        const posts = JSON.parse(localStorage.getItem('linkedin_posts') || '[]');
+        document.getElementById('totalPosts').textContent = posts.length;
+        
+        const container = document.getElementById('postsList');
+        posts.slice(0, 10).forEach(post => {
+            const date = new Date(post.date);
+            const card = document.createElement('div');
+            card.className = 'bg-white/5 rounded-lg p-4 border border-white/5';
+            card.innerHTML = `
+                <div class="flex justify-between items-start mb-2">
+                    <p class="text-white font-medium">${post.content.substring(0, 100)}...</p>
+                    <span class="text-gray-400 text-sm">${date.toLocaleDateString('pt-BR')}</span>
+                </div>
+                <div class="flex gap-4 text-sm text-gray-400">
+                    <span>👁 ${Math.floor(Math.random() * 500) + 100} visualizações</span>
+                    <span>❤️ ${Math.floor(Math.random() * 50) + 5} reações</span>
+                    <span>💬 ${Math.floor(Math.random() * 10)} comentários</span>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    </script>
+</body>
+</html>

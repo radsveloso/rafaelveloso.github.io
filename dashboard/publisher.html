@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Publisher Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../api/config.js"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-900 to-slate-800 min-h-screen">
+    <aside class="fixed left-0 top-0 h-full w-64 bg-slate-800/50 backdrop-blur-lg border-r border-white/10 p-6 overflow-y-auto">
+        <div class="mb-8">
+            <h1 class="text-white text-xl font-bold">Dashboard</h1>
+            <p class="text-gray-400 text-sm">Rafael Veloso</p>
+        </div>
+        <nav class="space-y-2">
+            <a href="home.html" class="block px-4 py-3 rounded-lg text-gray-300 hover:bg-white/5">🏠 Home</a>
+            <a href="publisher.html" class="block px-4 py-3 rounded-lg bg-blue-600 text-white font-medium">📝 Publisher</a>
+            <a href="analytics.html" class="block px-4 py-3 rounded-lg text-gray-300 hover:bg-white/5">📊 Analytics</a>
+            <a href="scheduled.html" class="block px-4 py-3 rounded-lg text-gray-300 hover:bg-white/5">📅 Agendados</a>
+        </nav>
+    </aside>
+    
+    <main class="ml-64 p-8">
+        <h2 class="text-3xl font-bold text-white mb-2">LinkedIn Publisher Pro</h2>
+        <p class="text-gray-400 mb-8">Publicação avançada com mídia, agendamento e analytics</p>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 space-y-6">
+                
+                <!-- Modo -->
+                <div class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl p-6">
+                    <h3 class="text-white font-bold mb-4">Modo de Criação</h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="setMode('manual')" id="btnManual" class="py-3 rounded-lg bg-blue-600 text-white font-medium">✍️ Manual</button>
+                        <button onclick="setMode('claude')" id="btnClaude" class="py-3 rounded-lg bg-white/10 text-gray-300 font-medium">🤖 Claude AI</button>
+                    </div>
+                </div>
+
+                <!-- Claude AI Panel -->
+                <div id="claudePanel" style="display:none;" class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl p-6">
+                    <h3 class="text-white font-bold mb-4">🤖 Gerar com Claude AI</h3>
+                    <input id="claudePrompt" type="text" placeholder="Ex: BI na era da AI generativa" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white mb-3 placeholder-gray-500">
+                    <select id="claudeTone" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white mb-3">
+                        <option value="profissional">Profissional</option>
+                        <option value="inspirador">Inspirador</option>
+                        <option value="educativo">Educativo</option>
+                        <option value="storytelling">Storytelling</option>
+                    </select>
+                    <button onclick="generateWithClaude()" id="btnGenerate" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-medium py-3 rounded-lg">🪄 Gerar Conteúdo</button>
+                </div>
+
+                <!-- Tipo de Post -->
+                <div class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl p-6">
+                    <h3 class="text-white font-bold mb-4">Tipo de Publicação</h3>
+                    <div class="grid grid-cols-3 gap-3">
+                        <button onclick="setPostType('TEXT')" id="btnText" class="py-3 rounded-lg bg-blue-600 text-white font-medium text-sm">📝 Post</button>
+                        <button onclick="setPostType('IMAGE')" id="btnImage" class="py-3 rounded-lg bg-white/10 text-gray-300 font-medium text-sm">🖼️ Imagem</button>
+                        <button onclick="setPostType('ARTICLE')" id="btnArticle" class="py-3 rounded-lg bg-white/10 text-gray-300 font-medium text-sm">📰 Artigo</button>
+                    </div>
+                </div>
+
+                <!-- Upload de Imagem -->
+                <div id="imagePanel" style="display:none;" class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl p-6">
+                    <h3 class="text-white font-bold mb-4">🖼️ Upload de Imagem</h3>
+                    <input type="file" id="imageFile" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
+                    <button onclick="document.getElementById('imageFile').click()" class="w-full bg-white/10 border-2 border-dashed border-white/20 hover:border-blue-500 rounded-lg py-8 text-gray-400 hover:text-white transition">
+                        <span id="imageLabel">📸 Clique para escolher imagem</span>
+                    </button>
+                    <div id="imagePreviewContainer" style="display:none;" class="mt-4">
+                        <img id="imagePreview" class="w-full rounded-lg">
+                        <button onclick="removeImage()" class="mt-2 text-red-400 text-sm">❌ Remover imagem</button>
+                    </div>
+                </div>
+
+                <!-- Artigo Nativo -->
+                <div id="articlePanel" style="display:none;" class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl p-6">
+                    <h3 class="text-white font-bold mb-4">📰 Artigo Nativo do LinkedIn</h3>
+                    <input id="articleTitle" type="text" placeholder="Título do artigo" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white mb-3 placeholder-gray-500">
+                    <textarea id="articleBody" placeholder="Conteúdo completo do artigo (pode ser longo)" class="w-full h-40 bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-500 resize-none"></textarea>
+                </div>
+
+                <!-- Conteúdo -->
+                <div class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-white font-bold">Conteúdo do Post</h3>
+                        <span id="charCount" class="text-sm text-gray-400">0 / 3000</span>
+                    </div>
+                    <textarea id="content" placeholder="Escreva seu post aqui..." class="w-full h-64 bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-500 resize-none" maxlength="3000"></textarea>
+                </div>
+
+                <!-- Agendamento -->
+                <div class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl p-6">
+                    <h3 class="text-white font-bold mb-4">📅 Agendamento</h3>
+                    <div class="flex items-center gap-3 mb-3">
+                        <input type="checkbox" id="scheduleCheck" class="w-5 h-5" onchange="toggleSchedule()">
+                        <label for="scheduleCheck" class="text-gray-300">Agendar publicação</label>
+                    </div>
+                    <div id="schedulePanel" style="display:none;">
+                        <input type="datetime-local" id="scheduleTime" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white">
+                    </div>
+                </div>
+
+                <!-- Botão Publicar -->
+                <button onclick="publishPost()" id="btnPublish" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-lg py-4 rounded-xl transition">
+                    🚀 Publicar Agora
+                </button>
+
+            </div>
+
+            <!-- Sidebar Preview + Analytics -->
+            <div class="space-y-6">
+                
+                <!-- Preview -->
+                <div class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl p-6">
+                    <h3 class="text-white font-bold mb-4">👁️ Preview</h3>
+                    <div class="bg-white/5 rounded-lg p-4">
+                        <div class="flex items-start gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white font-bold">R</div>
+                            <div>
+                                <p class="text-white font-medium text-sm">Rafael Veloso</p>
+                                <p class="text-gray-400 text-xs">BI Developer • Agora</p>
+                            </div>
+                        </div>
+                        <p id="preview" class="text-gray-500 text-sm whitespace-pre-wrap">Seu post aparecerá aqui...</p>
+                        <img id="previewImage" style="display:none;" class="mt-3 rounded-lg w-full">
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl p-6">
+                    <h3 class="text-white font-bold mb-4">📊 Stats Rápidas</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-gray-400 text-sm">Posts este mês</span>
+                            <span class="text-white font-bold" id="statsMonth">0</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400 text-sm">Agendados</span>
+                            <span class="text-white font-bold" id="statsScheduled">0</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+    
+    <!-- Toast -->
+    <div id="toast" style="display:none;" class="fixed bottom-6 right-6 px-6 py-4 rounded-xl text-white font-medium shadow-2xl z-50"></div>
+
+    <script src="../assets/js/publisher-pro.js"></script>
+</body>
+</html>

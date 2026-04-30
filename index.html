@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rafael Veloso — Business Intelligence Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #fff; color: #1a1a1a; }
+        .container { max-width: 900px; margin: 0 auto; padding: 2rem; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+        h1 { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 700; letter-spacing: -0.03em; margin-bottom: 1rem; }
+        .subtitle { font-size: clamp(1rem, 2.5vw, 1.25rem); color: #666; margin-bottom: 3rem; }
+        .language-selector { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+        .lang-card { padding: 2rem; background: #f8f9fa; border: 2px solid transparent; border-radius: 8px; text-decoration: none; color: #1a1a1a; transition: all 0.3s; text-align: center; }
+        .lang-card:hover { border-color: #0A66C2; transform: translateY(-4px); }
+        .lang-flag { font-size: 3rem; margin-bottom: 1rem; }
+        .lang-name { font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem; }
+        .quick-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+        .link-btn { padding: 0.75rem 1.5rem; text-decoration: none; color: #1a1a1a; border: 2px solid #1a1a1a; border-radius: 6px; font-weight: 500; transition: all 0.3s; }
+        .link-btn:hover { background: #1a1a1a; color: white; }
+        .link-btn.primary { background: #0A66C2; border-color: #0A66C2; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header style="text-align: center; margin-bottom: 4rem;">
+            <h1>Rafael Veloso</h1>
+            <p class="subtitle">Business Intelligence Developer | Qlik | Power BI | SQL | Cloud</p>
+        </header>
+        
+        <section class="language-selector">
+            <a href="cv-pt.html" class="lang-card">
+                <span class="lang-flag">🇧🇷</span>
+                <h3 class="lang-name">Português</h3>
+            </a>
+            <a href="cv-en.html" class="lang-card">
+                <span class="lang-flag">🇺🇸</span>
+                <h3 class="lang-name">English</h3>
+            </a>
+            <a href="cv-es.html" class="lang-card">
+                <span class="lang-flag">🇪🇸</span>
+                <h3 class="lang-name">Español</h3>
+            </a>
+        </section>
+        
+        <div class="quick-links">
+            <a href="dashboard/" class="link-btn primary">🔐 Dashboard</a>
+            <a href="https://linkedin.com/in/-rafael-veloso/" target="_blank" class="link-btn">💼 LinkedIn</a>
+            <a href="mailto:radsveloso@gmail.com" class="link-btn">✉️ Email</a>
+        </div>
+    </div>
+</body>
+</html>

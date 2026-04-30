@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Hunter — Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-900 to-slate-800 min-h-screen">
+    <aside class="fixed left-0 top-0 h-full w-64 bg-slate-800/50 backdrop-blur-lg border-r border-white/10 p-6 overflow-y-auto">
+        <div class="mb-8">
+            <h1 class="text-white text-xl font-bold">Dashboard</h1>
+            <p class="text-gray-400 text-sm">Rafael Veloso</p>
+        </div>
+        <nav class="space-y-2">
+            <a href="home.html" class="block px-4 py-3 rounded-lg text-gray-300 hover:bg-white/5">🏠 Home</a>
+            <a href="publisher.html" class="block px-4 py-3 rounded-lg text-gray-300 hover:bg-white/5">📝 Publisher</a>
+            <a href="jobs.html" class="block px-4 py-3 rounded-lg bg-blue-600 text-white font-medium">💼 Job Hunter</a>
+            <a href="analytics.html" class="block px-4 py-3 rounded-lg text-gray-300 hover:bg-white/5">📊 Analytics</a>
+            <a href="scheduled.html" class="block px-4 py-3 rounded-lg text-gray-300 hover:bg-white/5">📅 Agendados</a>
+        </nav>
+    </aside>
+
+    <main class="ml-64 p-8">
+        <h2 class="text-3xl font-bold text-white mb-2">💼 Job Hunter</h2>
+        <p class="text-gray-400 mb-8">Busque vagas e gerencie suas aplicações</p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            
+            <!-- Filtros -->
+            <div class="space-y-4">
+                <div class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl p-6">
+                    <h3 class="text-white font-bold mb-4">🔍 Filtros</h3>
+                    
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-gray-300 text-sm mb-2">Cargo</label>
+                            <input id="jobTitle" type="text" placeholder="Ex: Business Intelligence" class="w-full bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white text-sm placeholder-gray-500">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-300 text-sm mb-2">Localização</label>
+                            <input id="location" type="text" placeholder="Ex: São Paulo, SP" class="w-full bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white text-sm placeholder-gray-500">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-300 text-sm mb-2">Tipo</label>
+                            <select id="jobType" class="w-full bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white text-sm">
+                                <option value="">Todos</option>
+                                <option value="fulltime">Tempo Integral</option>
+                                <option value="contract">Contrato</option>
+                                <option value="parttime">Meio Período</option>
+                                <option value="temporary">Temporário</option>
+                                <option value="internship">Estágio</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-300 text-sm mb-2">Experiência</label>
+                            <select id="experience" class="w-full bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white text-sm">
+                                <option value="">Todos</option>
+                                <option value="entry_level">Entry Level</option>
+                                <option value="mid_level">Mid Level</option>
+                                <option value="senior_level">Senior</option>
+                                <option value="executive">Executivo</option>
+                            </select>
+                        </div>
+                        
+                        <div class="flex items-center gap-2 mt-4">
+                            <input type="checkbox" id="remoteOnly" class="w-4 h-4">
+                            <label for="remoteOnly" class="text-gray-300 text-sm">Apenas remoto</label>
+                        </div>
+                        
+                        <button onclick="searchJobs()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-lg mt-4">
+                            🔍 Buscar Vagas
+                        </button>
+                        
+                        <button onclick="clearFilters()" class="w-full bg-white/10 hover:bg-white/20 text-gray-300 font-medium py-2 rounded-lg text-sm">
+                            Limpar Filtros
+                        </button>
+                    </div>
+                </div>
+
+                <!-- AI Analysis -->
+                <div class="bg-purple-600/20 border border-purple-500/30 rounded-xl p-4">
+                    <h4 class="text-purple-300 font-bold text-sm mb-2">🤖 AI Match</h4>
+                    <p class="text-purple-200 text-xs mb-3">Claude pode analisar se você encaixa nas vagas</p>
+                    <button onclick="analyzeMatch()" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-medium py-2 rounded-lg text-sm">
+                        Analisar Match
+                    </button>
+                </div>
+            </div>
+
+            <!-- Resultados -->
+            <div class="lg:col-span-3 space-y-4">
+                
+                <!-- Stats -->
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="bg-white/5 rounded-xl p-4 border border-white/10">
+                        <p class="text-gray-400 text-sm mb-1">Vagas Encontradas</p>
+                        <p class="text-white text-2xl font-bold" id="statsFound">0</p>
+                    </div>
+                    <div class="bg-white/5 rounded-xl p-4 border border-white/10">
+                        <p class="text-gray-400 text-sm mb-1">Salvas</p>
+                        <p class="text-white text-2xl font-bold" id="statsSaved">0</p>
+                    </div>
+                    <div class="bg-white/5 rounded-xl p-4 border border-white/10">
+                        <p class="text-gray-400 text-sm mb-1">Aplicadas</p>
+                        <p class="text-white text-2xl font-bold" id="statsApplied">0</p>
+                    </div>
+                </div>
+
+                <!-- Loading -->
+                <div id="loading" style="display:none;" class="bg-white/5 rounded-xl p-12 text-center border border-white/10">
+                    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto mb-4"></div>
+                    <p class="text-gray-400">Buscando vagas...</p>
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="bg-white/5 rounded-xl p-12 text-center border border-white/10">
+                    <p class="text-6xl mb-4">🔍</p>
+                    <h3 class="text-white font-bold text-xl mb-2">Busque Vagas Incríveis</h3>
+                    <p class="text-gray-400 mb-6">Use os filtros ao lado e encontre oportunidades perfeitas para você</p>
+                </div>
+
+                <!-- Results Container -->
+                <div id="results" style="display:none;" class="space-y-4"></div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Job Details Modal -->
+    <div id="jobModal" style="display:none;" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-8" onclick="closeModal(event)">
+        <div class="bg-slate-800 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-white/10" onclick="event.stopPropagation()">
+            <div class="p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="flex-1">
+                        <h2 id="modalTitle" class="text-3xl font-bold text-white mb-2"></h2>
+                        <p id="modalCompany" class="text-blue-400 text-lg mb-1"></p>
+                        <p id="modalLocation" class="text-gray-400"></p>
+                    </div>
+                    <button onclick="closeModal()" class="text-gray-400 hover:text-white text-2xl">×</button>
+                </div>
+                
+                <div class="flex gap-3 mb-6">
+                    <span id="modalType" class="px-3 py-1 bg-blue-600/20 text-blue-400 rounded-full text-sm"></span>
+                    <span id="modalLevel" class="px-3 py-1 bg-purple-600/20 text-purple-400 rounded-full text-sm"></span>
+                    <span id="modalSalary" class="px-3 py-1 bg-green-600/20 text-green-400 rounded-full text-sm"></span>
+                </div>
+                
+                <div id="modalDescription" class="text-gray-300 mb-6 leading-relaxed"></div>
+                
+                <div class="flex gap-3">
+                    <button onclick="saveJob()" class="flex-1 bg-white/10 hover:bg-white/20 text-white font-medium py-3 rounded-lg">
+                        ⭐ Salvar Vaga
+                    </button>
+                    <button onclick="applyJob()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-lg">
+                        🚀 Aplicar no Indeed
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" style="display:none;" class="fixed bottom-6 right-6 px-6 py-4 rounded-xl text-white font-medium shadow-2xl z-50"></div>
+
+    <script src="../assets/js/job-hunter.js"></script>
+</body>
+</html>
